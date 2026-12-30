@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuoteSnap by Golden Hour AI Media</title>
+<style>
+:root{--ink:#17202a;--gold:#d98a1f;--deep:#123c46}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4efe6;color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 48px}h1{font-size:42px;margin:0}h1 span{color:var(--gold)}
+.sub{font-size:18px;max-width:680px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 30px #0001}label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea{width:100%;padding:11px;border:1px solid #ccd;border-radius:10px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:8px}.colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:var(--deep);color:#fff;border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.alt{background:var(--gold)}small{color:#667}
+#card{background:linear-gradient(160deg,var(--deep),#0b2830);color:#fff;border-radius:22px;padding:30px;min-height:520px;display:flex;flex-direction:column}
+#card h2{font-size:34px;margin:4px 0 2px}#tag{opacity:.85;margin-bottom:22px}.item{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid #ffffff33}
+.item b{font-size:19px}.item span{color:var(--gold);font-weight:800;white-space:nowrap}.note{opacity:.8;font-size:14px;margin-top:3px}
+#foot{margin-top:auto;padding-top:24px;opacity:.9}#contact{font-weight:750;font-size:18px}
+</style></head><body><div class="wrap">
+<h1>Quote<span>Snap</span></h1>
+<p class="sub">Turn a price list into a clean quote card you can text, post, or print. Free, no account — your prices never leave your browser.</p>
+<div class="grid">
+<section class="panel">
+<label>Business name</label><input id="biz" value="Golden Hour AI Media">
+<label>Tagline</label><input id="tagline" value="Product photos that stop the scroll">
+<label>Phone or booking link</label><input id="contact" value="Reply to book your free concept">
+<label>Items — one per line: Name | Price | Note</label>
+<textarea id="items" rows="7">Sample Set — 4 finished photos | $49 | Credited toward Photo Starter within 14 days
+Photo Starter — 10 photos | $99 | Preview within 2 business days
+Photo Pro — 25 photos + 5 scenes | $199 | Across your whole range
+Photo Refresh | $299/mo | 20 new photos monthly, cancel anytime</textarea>
+<div class="colors"><div><label>Card color</label><input type="color" id="c1" value="#123c46"></div>
+<div><label>Accent color</label><input type="color" id="c2" value="#d98a1f"></div></div>
+<button onclick="downloadPNG()">Download PNG card</button>
+<button class="alt" onclick="copyText()">Copy text version</button>
+<p><small id="status">Preloaded with Golden Hour's product-photo offers as the live demo. Replace them with any business's prices.</small></p>
+</section>
+<section><div id="card">
+<div style="letter-spacing:.18em;font-size:12px;opacity:.8">PRICE LIST</div>
+<h2 id="cbiz"></h2><div id="tag"></div><div id="citems"></div>
+<div id="foot"><div id="ccontact"></div><small style="color:#fff;opacity:.75">Made with QuoteSnap by Golden Hour AI Media</small></div>
+</div></section>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function parse(){return $('items').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10).map(s=>{let p=s.split('|').map(x=>x.trim());return{name:p[0]||'',price:p[1]||'',note:p[2]||''}})}
+function render(){
+ $('cbiz').textContent=$('biz').value;$('tag').textContent=$('tagline').value;$('ccontact').textContent=$('contact').value;
+ $('card').style.background=`linear-gradient(160deg,${$('c1').value},#0b2830)`;
+ $('citems').innerHTML=parse().map(i=>`<div class="item"><div><b></b>${i.note?'<div class="note"></div>':''}</div><span></span></div>`).join('');
+ [...$('citems').children].forEach((el,k)=>{let i=parse()[k];el.querySelector('b').textContent=i.name;el.querySelector('span').textContent=i.price;el.querySelector('span').style.color=$('c2').value;let n=el.querySelector('.note');if(n)n.textContent=i.note});
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',render));render();
+function copyText(){let t=[$('biz').value,$('tagline').value,'',...parse().map(i=>`${i.name} — ${i.price}${i.note?' ('+i.note+')':''}`),'',$('contact').value].join('\n');
+ navigator.clipboard.writeText(t).then(()=>$('status').textContent='Copied. Paste it into a text, DM, or email.')}
+function wrap(ctx,text,x,y,max,lh){let words=text.split(' '),line='';for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=test}if(line)ctx.fillText(line,x,y);return y+lh}
+function downloadPNG(){
+ let items=parse(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,$('c1').value);g.addColorStop(1,'#0b2830');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#ffffffcc';x.font='700 28px system-ui';x.fillText('P R I C E   L I S T',70,90);
+ x.fillStyle='#fff';x.font='800 64px system-ui';let y=wrap(x,$('biz').value,70,165,940,72);
+ x.font='400 34px system-ui';x.fillStyle='#ffffffd9';y=wrap(x,$('tagline').value,70,y+6,940,44)+36;
+ for(let i of items){x.strokeStyle='#ffffff40';x.beginPath();x.moveTo(70,y);x.lineTo(1010,y);x.stroke();y+=58;
+  x.fillStyle='#fff';x.font='700 38px system-ui';let yy=wrap(x,i.name,70,y,700,46);
+  x.fillStyle=$('c2').value;x.font='800 40px system-ui';x.textAlign='right';x.fillText(i.price,1010,y);x.textAlign='left';y=yy;
+  if(i.note){x.fillStyle='#ffffffb8';x.font='400 29px system-ui';y=wrap(x,i.note,70,y,900,38)}y+=26}
+ x.fillStyle='#fff';x.font='750 36px system-ui';wrap(x,$('contact').value,70,H-120,940,44);
+ x.font='400 26px system-ui';x.fillStyle='#ffffff99';x.fillText('Made with QuoteSnap by Golden Hour AI Media',70,H-58);
+ let a=document.createElement('a');a.download='quotesnap-card.png';a.href=c.toDataURL('image/png');a.click();
+ $('status').textContent='PNG downloaded — ready to text or post.'}
+</script></body></html>
