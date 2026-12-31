@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CaptionKit writes three ready-to-post social media captions plus a hashtag set for your product, in your tone and for your platform. Free, no account, runs in your browser. By Golden Hour AI Media.">
+<title>CaptionKit by Golden Hour AI Media</title>
+<style>
+:root{--ink:#17202a;--gold:#d98a1f;--deep:#123c46}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4efe6;color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 48px}h1{font-size:42px;margin:0}h1 span{color:var(--gold)}
+.sub{font-size:18px;max-width:680px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 30px #0001}label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ccd;border-radius:10px;font:inherit}
+button{background:var(--deep);color:#fff;border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.alt{background:var(--gold)}small{color:#667}
+.cap{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 30px #0001;margin-bottom:18px}
+.cap h3{margin:0 0 8px;font-size:14px;letter-spacing:.14em;color:var(--deep);text-transform:uppercase}
+.cap p{white-space:pre-wrap;line-height:1.55;margin:0 0 6px}.cap .tags{color:var(--deep);font-weight:600}
+.cap .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.cap button{margin:0;padding:9px 13px;font-size:14px}
+#foot{margin-top:6px;color:#456;font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CaptionKit","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Golden Hour AI Media"}}</script></head><body><div class="wrap">
+<h1>Caption<span>Kit</span></h1>
+<p class="sub">Blank caption box, meet your match. Describe your product once and get three ready-to-post captions plus a hashtag set, written for the platform you pick. Free, no account — everything runs in your browser.</p>
+<div class="grid">
+<section class="panel">
+<label for="biz">Business name</label><input id="biz" value="Small Town Shack">
+<label for="prod">Product or special</label><input id="prod" value="Smoky Ghost Pepper Sauce">
+<label for="detail">What makes it good? (one line)</label><input id="detail" value="Small-batch, wood-smoked, and hot enough to respect">
+<label for="tone">Tone</label><select id="tone">
+<option value="friendly">Friendly</option><option value="bold">Bold</option>
+<option value="premium">Premium</option><option value="funny">Funny</option></select>
+<label for="platform">Platform</label><select id="platform">
+<option value="instagram">Instagram</option><option value="tiktok">TikTok</option>
+<option value="facebook">Facebook</option></select>
+<label for="cta">Call to action</label><input id="cta" value="Tap the link in our bio to grab a bottle">
+<button onclick="regen()">New variations</button>
+<button class="alt" onclick="copyAll()">Copy all three</button>
+<p><small id="status">Preloaded with a hot-sauce example so you can see it work. Swap in your own product and it rewrites itself.</small></p>
+<p id="foot">Posting consistently but the photos are the weak link? Golden Hour AI Media rebuilds product photos from the shots you already have — a 4-photo Sample Set is $49, first one free. Reply to any of our emails to start.</p>
+</section>
+<section id="out"></section>
+</div></div>
+<script>
+const HOOKS={
+ friendly:["Fresh on the shelf: {prod}.","Say hello to {prod}.","This one is a favorite around here: {prod}.","Made with care, ready for you: {prod}."],
+ bold:["This is not your average {prod}.","{prod}. Enough said.","Warning: {prod} does not do subtle.","Everyone else can go home. {prod} is here."],
+ premium:["Introducing {prod}.","Crafted, considered, complete: {prod}.","The details matter. {prod}.","Small batches. High standards. {prod}."],
+ funny:["Our {prod} has a better social life than we do.","Scientists confirm {prod} is, scientifically, the good stuff.","We were going to write something clever about {prod}, but the photo speaks for itself.","{prod}: cheaper than therapy, tastier too."]};
+const MIDS={
+ friendly:["{detail}. Made by {biz}, with love and a little stubbornness.","{detail} — that is the whole pitch, and it is enough. — {biz}","From our hands to your table: {detail}."],
+ bold:["{detail}. {biz} does not miss.","{detail}. Try it and try going back to the other stuff.","{detail}. No shortcuts, no apologies."],
+ premium:["{detail}. Presented by {biz}.","{detail} — the way it should be, by {biz}.","{detail}. Quietly exceptional."],
+ funny:["{detail}. We are as surprised as you are. (We are not. We made it that way.)","{detail}. Side effects include telling your friends about {biz}.","{detail}. Your taste buds filed a formal request for more."]};
+const TAGBASE={
+ instagram:["#SmallBusiness","#ShopSmall","#SupportLocalMakers","#Handmade","#SmallBatch","#FoodieFinds","#GiftIdea","#MadeWithCare"],
+ tiktok:["#SmallBusiness","#ShopSmall","#TikTokMadeMeBuyIt","#SmallBatch","#FoodTok","#SupportSmallBusiness","#GiftIdea"],
+ facebook:["#SmallBusiness","#ShopSmall","#SmallBatch","#Handmade"]};
+function tagify(prod,biz){
+ const words=(prod+" "+biz).toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(w=>w.length>2);
+ const stop=["the","and","with","our","hot","sauce","shop","town"];
+ return [...new Set(words.filter(w=>!stop.includes(w)).map(w=>"#"+w[0].toUpperCase()+w.slice(1)))].slice(0,5);
+}
+function pick(a,seed){return a[seed%a.length]}
+function makeCaptions(d,seed){
+ const fill=s=>s.replaceAll("{prod}",d.prod).replaceAll("{detail}",d.detail).replaceAll("{biz}",d.biz);
+ const tags=[...tagify(d.prod,d.biz),...TAGBASE[d.platform]].slice(0,d.platform==="facebook"?8:14).join(" ");
+ return [0,1,2].map(i=>{
+   const body=fill(pick(HOOKS[d.tone],seed+i))+"\n"+fill(pick(MIDS[d.tone],seed*2+i))+"\n\n"+d.cta;
+   return d.platform==="facebook"?body:body+"\n\n"+tags;
+ });
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);let seed=3;
+ function data(){return{biz:$("biz").value.trim()||"Our shop",prod:$("prod").value.trim()||"our newest product",detail:$("detail").value.trim()||"Made in small batches",tone:$("tone").value,platform:$("platform").value,cta:$("cta").value.trim()||"Send us a message to order"}}
+ function render(){
+   const caps=makeCaptions(data(),seed);
+   $("out").innerHTML=caps.map((c,i)=>`<div class="cap"><h3>Caption ${i+1}</h3><p></p><div class="meta"><small>${c.length} characters</small><button onclick="copyOne(${i})">Copy</button></div></div>`).join("");
+   [...$("out").querySelectorAll(".cap p")].forEach((el,i)=>el.textContent=caps[i]);
+   window._caps=caps;
+ }
+ function regen(){seed+=1;render()}
+ function copyOne(i){navigator.clipboard.writeText(window._caps[i]).then(()=>$("status").textContent="Caption "+(i+1)+" copied. Paste it straight into your post.")}
+ function copyAll(){navigator.clipboard.writeText(window._caps.join("\n\n———\n\n")).then(()=>$("status").textContent="All three copied — pick your favorite.")}
+ document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",render));render();
+}
+</script>
+<section class="wrap" style="padding-top:0"><h2>How CaptionKit works</h2><p class="sub" style="font-size:16px">Describe your product once: its name, the one line that makes it good, your tone and your platform. CaptionKit writes three different captions plus a hashtag set, tuned for Instagram, TikTok or Facebook. Copy one, or copy all three and pick your favorite.</p><h3>Which platforms does CaptionKit write for?</h3><p>Instagram, TikTok and Facebook. Hashtag counts and style adjust to the platform you pick.</p><h3>Are the captions copied from templates?</h3><p>They are assembled from hook and story patterns in the tone you choose, filled with your product details, so every set is specific to your product.</p><h3>Is my product information uploaded?</h3><p>No. CaptionKit runs entirely in your browser.</p><p><small>Free tool by Golden Hour AI Media, Sandy, Utah. We rebuild product photos, make short video ads and build simple websites for small businesses.</small></p></section></body></html>
