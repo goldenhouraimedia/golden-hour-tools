@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ReviewAsk turns your Google review link into a ready-to-send review request message and a printable QR counter card. Free, no account, runs in your browser. By Golden Hour AI Media.">
 <title>ReviewAsk by Golden Hour AI Media</title>
 <style>
 :root{--ink:#17202a;--gold:#d98a1f;--deep:#123c46}
@@ -19,16 +20,17 @@ button.alt{background:var(--gold)}small{color:#667;line-height:1.5}
 #card .scan{font-size:20px;font-weight:750}#card .link{opacity:.85;word-break:break-all;margin-top:6px}
 #card .foot{margin-top:auto;padding-top:22px;opacity:.8;font-size:13px}
 @media print{body{background:#fff}.wrap>*:not(.grid),.panel{display:none}.grid{display:block}#card{box-shadow:none;min-height:auto}}
-</style></head><body><div class="wrap">
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReviewAsk","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Golden Hour AI Media"}}</script></head><body><div class="wrap">
 <h1>Review<span>Ask</span></h1>
 <p class="sub">Turn one review link into a ready-to-send ask and a printable counter card with a QR code. Free, no account — everything is made in your browser, nothing is uploaded.</p>
 <div class="grid">
 <section class="panel">
-<label>Business name</label><input id="biz" value="Golden Hour AI Media">
-<label>Your first name (signs the message)</label><input id="owner" value="Daniel">
-<label>Your Google review link</label><input id="link" value="https://g.page/r/example/review">
-<label>What they just bought or had done</label><input id="thing" value="your product photos">
-<label>Tone</label><select id="tone"><option value="warm">Warm</option><option value="short">Short and sweet</option><option value="funny">A little funny</option></select>
+<label for="biz">Business name</label><input id="biz" value="Golden Hour AI Media">
+<label for="owner">Your first name (signs the message)</label><input id="owner" value="Daniel">
+<label for="link">Your Google review link</label><input id="link" value="https://g.page/r/example/review">
+<label for="thing">What they just bought or had done</label><input id="thing" value="your product photos">
+<label for="tone">Tone</label><select id="tone"><option value="warm">Warm</option><option value="short">Short and sweet</option><option value="funny">A little funny</option></select>
 <div id="msgs"></div>
 <button onclick="downloadPNG()">Download counter card PNG</button>
 <button class="alt" onclick="window.print()">Print counter card</button>
@@ -2393,4 +2395,4 @@ function downloadPNG(){
  let a=document.createElement('a');a.download='reviewask-counter-card.png';a.href=c.toDataURL('image/png');a.click();
  $('status').textContent='Counter card downloaded — print it or post it at the register.';
 }
-</script></body></html>
+</script><section class="wrap" style="padding-top:0"><h2>How ReviewAsk works</h2><p class="sub" style="font-size:16px">Paste your Google review link, add your business name and what the customer just bought. ReviewAsk writes three ask messages in your chosen tone and builds a counter card with a QR code that opens your review page. Download the card as a PNG or print it.</p><h3>Where do I find my Google review link?</h3><p>In Google Business Profile: Ask for reviews, then copy the link. Paste it into ReviewAsk in place of the demo link.</p><h3>Can I offer a discount in exchange for a review?</h3><p>No. Google and the FTC prohibit incentivized reviews, and asking only happy customers is also against policy. ReviewAsk is built to ask every customer the same honest way.</p><h3>Is my review link uploaded anywhere?</h3><p>No. Everything is generated in your browser; nothing is sent to a server.</p><p><small>Free tool by Golden Hour AI Media, Sandy, Utah. We rebuild product photos, make short video ads and build simple websites for small businesses.</small></p></section></body></html>

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QuoteSnap turns a price list into a clean, shareable quote card PNG in seconds. Free, no account, runs entirely in your browser. By Golden Hour AI Media.">
 <title>QuoteSnap by Golden Hour AI Media</title>
 <style>
 :root{--ink:#17202a;--gold:#d98a1f;--deep:#123c46}
@@ -16,21 +17,21 @@ button.alt{background:var(--gold)}small{color:#667}
 #card h2{font-size:34px;margin:4px 0 2px}#tag{opacity:.85;margin-bottom:22px}.item{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid #ffffff33}
 .item b{font-size:19px}.item span{color:var(--gold);font-weight:800;white-space:nowrap}.note{opacity:.8;font-size:14px;margin-top:3px}
 #foot{margin-top:auto;padding-top:24px;opacity:.9}#contact{font-weight:750;font-size:18px}
-</style></head><body><div class="wrap">
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QuoteSnap","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Golden Hour AI Media"}}</script></head><body><div class="wrap">
 <h1>Quote<span>Snap</span></h1>
 <p class="sub">Turn a price list into a clean quote card you can text, post, or print. Free, no account — your prices never leave your browser.</p>
 <div class="grid">
 <section class="panel">
-<label>Business name</label><input id="biz" value="Golden Hour AI Media">
-<label>Tagline</label><input id="tagline" value="Product photos that stop the scroll">
-<label>Phone or booking link</label><input id="contact" value="Reply to book your free concept">
-<label>Items — one per line: Name | Price | Note</label>
-<textarea id="items" rows="7">Sample Set — 4 finished photos | $49 | Credited toward Photo Starter within 14 days
+<label for="biz">Business name</label><input id="biz" value="Golden Hour AI Media">
+<label for="tagline">Tagline</label><input id="tagline" value="Product photos that stop the scroll">
+<label for="contact">Phone or booking link</label><input id="contact" value="Reply to book your free concept">
+<label for="items">Items — one per line: Name | Price | Note</label><textarea id="items" rows="7">Sample Set — 4 finished photos | $49 | Credited toward Photo Starter within 14 days
 Photo Starter — 10 photos | $99 | Preview within 2 business days
 Photo Pro — 25 photos + 5 scenes | $199 | Across your whole range
 Photo Refresh | $299/mo | 20 new photos monthly, cancel anytime</textarea>
-<div class="colors"><div><label>Card color</label><input type="color" id="c1" value="#123c46"></div>
-<div><label>Accent color</label><input type="color" id="c2" value="#d98a1f"></div></div>
+<div class="colors"><div><label for="c1">Card color</label><input type="color" id="c1" value="#123c46"></div>
+<div><label for="c2">Accent color</label><input type="color" id="c2" value="#d98a1f"></div></div>
 <button onclick="downloadPNG()">Download PNG card</button>
 <button class="alt" onclick="copyText()">Copy text version</button>
 <p><small id="status">Preloaded with Golden Hour's product-photo offers as the live demo. Replace them with any business's prices.</small></p>
@@ -68,4 +69,4 @@ function downloadPNG(){
  x.font='400 26px system-ui';x.fillStyle='#ffffff99';x.fillText('Made with QuoteSnap by Golden Hour AI Media',70,H-58);
  let a=document.createElement('a');a.download='quotesnap-card.png';a.href=c.toDataURL('image/png');a.click();
  $('status').textContent='PNG downloaded — ready to text or post.'}
-</script></body></html>
+</script><section class="wrap" style="padding-top:0"><h2>How QuoteSnap works</h2><p class="sub" style="font-size:16px">Type your business name, tagline and price list on the left. The card on the right rebuilds itself as you type. Download it as a PNG (1080x1350, sized for Instagram, Facebook and texting) or copy a plain-text version.</p><h3>Does my price list get uploaded anywhere?</h3><p>No. QuoteSnap runs entirely in your browser. Nothing you type is sent to a server or stored.</p><h3>What size is the downloaded card?</h3><p>1080 by 1350 pixels, a 4:5 portrait card that posts cleanly on Instagram and Facebook and reads well in a text message.</p><h3>Can I use my own prices and colors?</h3><p>Yes. Every field is editable, including the card and accent colors, and the demo prices are just a starting example.</p><p><small>Free tool by Golden Hour AI Media, Sandy, Utah. We rebuild product photos, make short video ads and build simple websites for small businesses.</small></p></section></body></html>
