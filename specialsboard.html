@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Specials Board turns today's special into a clean social-media card (1080x1350 PNG) in seconds. Free, no account, runs in your browser. By Golden Hour AI Media.">
+<title>Specials Board by Golden Hour AI Media</title>
+<style>
+:root{--ink:#17202a;--gold:#d98a1f;--deep:#123c46}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4efe6;color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 48px}h1{font-size:42px;margin:0}h1 span{color:var(--gold)}
+.sub{font-size:18px;max-width:680px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 30px #0001}label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ccd;border-radius:10px;font:inherit}
+.themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.swatch{width:44px;height:44px;border-radius:12px;border:3px solid transparent;cursor:pointer;margin:0;padding:0}
+.swatch.on{border-color:var(--ink)}
+button{background:var(--deep);color:#fff;border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.alt{background:var(--gold)}small{color:#667;line-height:1.5}
+#card{border-radius:22px;padding:36px 30px;min-height:520px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;position:relative;overflow:hidden}
+#card .frame{position:absolute;inset:14px;border:2px solid #ffffff38;border-radius:16px;pointer-events:none}
+#eyebrow{letter-spacing:.22em;font-size:13px;font-weight:700;margin-top:10px}
+#cdish{font-size:40px;line-height:1.12;margin:16px 0 4px;font-weight:800}
+#cdesc{opacity:.88;font-size:17px;line-height:1.5;max-width:92%}
+#cprice{font-size:64px;font-weight:800;margin:18px 0 2px}
+#ctag{opacity:.85;font-size:15px}
+#foot{margin-top:auto;padding-top:26px}#cbiz{font-weight:750;font-size:20px}
+#foot small{color:inherit;opacity:.7}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Specials Board","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Golden Hour AI Media"}}</script></head><body><div class="wrap">
+<h1>Specials<span>Board</span></h1>
+<p class="sub">Type today's special, get a clean special-of-the-day card you can screenshot or download for social media. Free, no account — everything is made in your browser, nothing is uploaded.</p>
+<div class="grid">
+<section class="panel">
+<label for="biz">Business name</label><input id="biz" value="The Rustic Fork">
+<label for="dish">Today's special (dish name)</label><input id="dish" value="Smoked Brisket Plate">
+<label for="desc">Description</label><textarea id="desc" rows="3">14-hour smoked brisket, house pickles, cornbread and slaw. Dine-in or takeout while it lasts.</textarea>
+<label for="price">Price</label><input id="price" value="$16">
+<label for="tagline">Tagline</label><input id="tagline" value="Today only · From 11am">
+<label>Card theme</label>
+<div class="themes" id="themes"></div>
+<button onclick="downloadPNG()">Download PNG card</button>
+<button class="alt" onclick="copyText()">Copy text version</button>
+<p><small id="status">Preloaded with a demo special. Replace it with your own dish, pick a theme, and download — the PNG is sized 1080×1350, ready for Instagram, Facebook, or Stories.</small></p>
+</section>
+<section><div id="card">
+<div class="frame"></div>
+<div id="eyebrow">★ TODAY'S SPECIAL ★</div>
+<div id="cdish"></div>
+<div id="cdesc"></div>
+<div id="cprice"></div>
+<div id="ctag"></div>
+<div id="foot"><div id="cbiz"></div><small>Made with Specials Board by Golden Hour AI Media</small></div>
+</div></section>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const THEMES={
+ golden:{name:'Golden Hour',bg1:'#123c46',bg2:'#0b2830',text:'#ffffff',accent:'#d98a1f'},
+ chalk:{name:'Chalkboard',bg1:'#2b2b2b',bg2:'#101010',text:'#f5efe0',accent:'#e8c874'},
+ fresh:{name:'Fresh Market',bg1:'#1e5631',bg2:'#0f3018',text:'#ffffff',accent:'#f4c95d'},
+ berry:{name:'Berry',bg1:'#5b2333',bg2:'#33101d',text:'#ffffff',accent:'#f2a7bb'},
+ cream:{name:'Classic Cream',bg1:'#faf3e3',bg2:'#eedcae',text:'#2b2118',accent:'#b3541e'}
+};
+let theme='golden';
+const twrap=document.getElementById('themes');
+Object.entries(THEMES).forEach(([k,t])=>{let b=document.createElement('button');b.className='swatch'+(k===theme?' on':'');b.title=t.name;b.style.background=`linear-gradient(150deg,${t.bg1},${t.bg2})`;b.style.boxShadow=`inset 0 0 0 3px ${t.accent}55`;b.onclick=()=>{theme=k;document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('on'));b.classList.add('on');render()};twrap.appendChild(b)});
+function render(){
+ let t=THEMES[theme];
+ let card=$('card');card.style.background=`linear-gradient(165deg,${t.bg1},${t.bg2})`;card.style.color=t.text;
+ card.querySelector('.frame').style.borderColor=t.accent+'66';
+ $('eyebrow').style.color=t.accent;
+ $('cdish').textContent=$('dish').value;$('cdesc').textContent=$('desc').value;
+ $('cprice').textContent=$('price').value;$('cprice').style.color=t.accent;
+ $('ctag').textContent=$('tagline').value;$('cbiz').textContent=$('biz').value;
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',render));render();
+function copyText(){let t=[`★ TODAY'S SPECIAL ★`,$('dish').value,$('desc').value,$('price').value,$('tagline').value,'',$('biz').value].join('\n');
+ navigator.clipboard.writeText(t).then(()=>$('status').textContent='Copied. Paste it into a post, text, or DM.')}
+function wrapC(ctx,text,cx,y,max,lh){let words=text.split(' '),line='',lines=[];for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,cx,y+i*lh));return y+lines.length*lh}
+function roundRect(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+function downloadPNG(){
+ let t=THEMES[theme],W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg1);g.addColorStop(1,t.bg2);x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle=t.accent+'99';x.lineWidth=4;roundRect(x,44,44,W-88,H-88,36);x.stroke();
+ x.textAlign='center';
+ x.fillStyle=t.accent;x.font='700 34px system-ui';x.fillText("★  T O D A Y ' S   S P E C I A L  ★",W/2,190);
+ x.fillStyle=t.text;x.font='800 96px system-ui';let y=wrapC(x,$('dish').value||'Today\'s Special',W/2,330,880,112);
+ x.font='400 40px system-ui';x.fillStyle=t.text;x.globalAlpha=.88;y=wrapC(x,$('desc').value,W/2,y+44,840,56)+30;x.globalAlpha=1;
+ x.strokeStyle=t.accent;x.lineWidth=3;x.beginPath();x.moveTo(W/2-90,y);x.lineTo(W/2+90,y);x.stroke();y+=40;
+ x.fillStyle=t.accent;x.font='800 150px system-ui';x.fillText($('price').value,W/2,y+130);y+=210;
+ x.fillStyle=t.text;x.font='400 38px system-ui';x.globalAlpha=.85;wrapC(x,$('tagline').value,W/2,y+30,880,50);x.globalAlpha=1;
+ x.font='750 46px system-ui';wrapC(x,$('biz').value,W/2,H-170,880,56);
+ x.font='400 27px system-ui';x.globalAlpha=.7;x.fillText('Made with Specials Board by Golden Hour AI Media',W/2,H-96);x.globalAlpha=1;
+ let a=document.createElement('a');a.download='specials-board.png';a.href=c.toDataURL('image/png');a.click();
+ $('status').textContent='PNG downloaded — ready to post.'}
+</script><section class="wrap" style="padding-top:0"><h2>How Specials Board works</h2><p class="sub" style="font-size:16px">Type your business name, today's special, a short description, price and tagline. Pick one of five card themes and the preview updates as you type. Download the finished card as a PNG or copy a text version to post anywhere.</p><h3>What size is the downloaded card?</h3><p>1080 by 1350 pixels, sized for Instagram and Facebook posts and Stories.</p><h3>Do I need my own photos?</h3><p>No. Specials Board is a text-based card maker, so it works even if you have no food photography yet.</p><h3>Is anything uploaded?</h3><p>No. The card is built entirely in your browser.</p><p><small>Free tool by Golden Hour AI Media, Sandy, Utah. We rebuild product photos, make short video ads and build simple websites for small businesses.</small></p></section></body></html>
